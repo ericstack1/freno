@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freno: a garden between you and the scroll</title>
+<meta name="description" content="A free, open source Mac app that makes you stop and choose before the sites that eat your day.">
+<meta property="og:title" content="Freno: a garden between you and the scroll">
+<meta property="og:description" content="A free, open source Mac app that makes you stop and choose before the sites that eat your day.">
+<meta property="og:image" content="https://ericyanez.com/freno/og.jpg">
+<meta property="og:url" content="https://ericyanez.com/freno">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ericyanez.com/freno">
+<link rel="icon" href="/freno/icon.png">
+<link rel="preload" href="/freno/GeistSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Geist Serif"; src: url(/freno/GeistSerif-Regular.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Geist; src: url(/freno/Geist-Regular.ttf) format("truetype"); font-display: swap }
+:root { --ink: #17301f; --soft: #456150; --leaf: #155737; --cream: #fdf5e4 }
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth }
+body { background: var(--cream); color: var(--ink); font: 18px/1.55 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden }
+h1, h2, h3, .button, .mark { font-family: "Geist Serif", Georgia, serif; font-weight: 400; letter-spacing: -.015em; text-wrap: balance }
+h1 { font-size: clamp(44px, 7.4vw, 88px); line-height: 1.02 }
+h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08 }
+h3 { font-size: 26px; line-height: 1.2 }
+p { color: var(--soft); text-wrap: pretty }
+a { color: inherit; text-underline-offset: 3px }
+a:focus-visible, summary:focus-visible { outline: 3px solid #f0812f; outline-offset: 4px; border-radius: 8px }
+.wrap { width: min(1120px, 100% - 44px); margin-inline: auto }
+header.wrap { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 }
+.mark { display: flex; align-items: center; gap: 10px; font-size: 24px; text-decoration: none }
+.hero { text-align: center; padding: 56px 0 84px; background: linear-gradient(var(--cream), #d9e9cc 62%, #b4d9c3) }
+.hero p { font-size: 21px; max-width: 600px; margin: 22px auto 30px }
+.button { display: inline-block; font-size: 20px; padding: 13px 28px; border-radius: 99px; background: linear-gradient(#2c2c2c, #101010); color: #fff; text-decoration: none; transition: transform .15s ease-out }
+.button:hover { transform: translateY(-2px) }
+.button.quiet { background: #ffffffa8; color: var(--ink) }
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap }
+.note { font-size: 15px !important; margin: 16px auto 44px !important }
+video { display: block; width: 100%; height: auto; aspect-ratio: 8/5; border-radius: 18px; box-shadow: 0 30px 70px #17301f40; background: #b4d9c3 }
+section { padding: 104px 0 }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 52px }
+.steps img { height: 84px; width: 84px; margin: 0 0 14px -8px }
+.steps p { margin-top: 8px; font-size: 17px }
+.green { background: linear-gradient(160deg, #2a7f52, #0f3f28); color: #fff }
+.green p { color: #d6e9dc }
+.pair { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center }
+.pair p { margin-top: 18px; max-width: 540px }
+.pair img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 24px 60px #0006; display: block }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 64px; margin-top: 48px }
+.facts p { margin-top: 8px }
+.get { background: #e3efd8 }
+.get .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center }
+.get p { margin: 16px 0 26px }
+pre { background: #14281b; color: #e4f2e6; padding: 26px; border-radius: 18px; overflow-x: auto; font: 14.5px/1.8 ui-monospace, Menlo, monospace }
+details { border-top: 1px solid #17301f24; padding: 20px 0 }
+details:last-of-type { border-bottom: 1px solid #17301f24 }
+summary { font: 22px "Geist Serif", Georgia, serif; cursor: pointer }
+details p { margin-top: 10px; max-width: 720px }
+footer { text-align: center; padding: 72px 0 48px; font-size: 15px }
+footer img { height: 120px; width: auto }
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr 1fr }
+  .pair, .get .grid, .facts { grid-template-columns: minmax(0, 1fr); gap: 40px }
+  .pair img { max-width: 320px; margin: auto }
+  section { padding: 76px 0 }
+  .hero { padding: 32px 0 64px }
+}
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr } body { font-size: 17px } .hero p { font-size: 19px } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .button { transition: none } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <header class="wrap" style="margin-top:-56px">
+    <a class="mark" href="/freno"><img src="/freno/icon.png" width="36" height="36" alt="">Freno</a>
+    <a href="https://github.com/ericstack1/freno">GitHub</a>
+  </header>
+  <main class="wrap" style="padding-top:48px">
+    <h1>A garden between you and the scroll</h1>
+    <p>Freno is a small Mac app that makes you stop and choose before the sites that eat your day.</p>
+    <div class="buttons"><a class="button" href="#get">Get Freno</a><a class="button quiet" href="https://github.com/ericstack1/freno">See the code</a></div>
+    <p class="note">Free and open source. No account.</p>
+    <video id="demo" src="/freno/demo.mp4" poster="/freno/poster.jpg" width="1920" height="1200" muted loop playsinline controls preload="metadata" aria-label="Demo: a bird covers x.com, two flowers are pulled out, five minutes start, and the tab closes early"></video>
+  </main>
+</div>
+
+<section><div class="wrap">
+  <h2>Every visit costs something you can see</h2>
+  <div class="steps">
+    <div><img src="/freno/flower-abanico.png" alt="" loading="lazy"><h3>A bird stops you</h3><p>Open a site you limited and it covers the page with the price: "5 min on X costs 2 flowers".</p></div>
+    <div><img src="/freno/flower-tulipan.png" alt="" loading="lazy"><h3>You pull the flowers</h3><p>By hand, one by one. You have ten a day for each site. Close the tab and you keep them.</p></div>
+    <div><img src="/freno/flower-cinco.png" alt="" loading="lazy"><h3>Five petals, five minutes</h3><p>They sit in your menu bar. One falls every minute.</p></div>
+    <div><img src="/freno/flower-sol.png" alt="" loading="lazy"><h3>Leave early</h3><p>Click "I'm done". The tab closes, and what you didn't use grows back.</p></div>
+  </div>
+</div></section>
+
+<section class="green"><div class="wrap pair">
+  <div>
+    <h2>Flowers you keep buy hats</h2>
+    <p>Whatever is left at the end of the day goes to the hat shop: a barista cap, a witch hat, a crown, a parrot crest.</p>
+    <p>You never earn flowers for opening or closing a site, so there is no reason to go in and collect.</p>
+    <p>Used them all? Borrow from tomorrow. Tomorrow's garden opens with fewer.</p>
+  </div>
+  <img src="/freno/store.jpg" width="858" height="1400" alt="The hat shop: the bird tries on a witch hat" loading="lazy">
+</div></section>
+
+<section><div class="wrap">
+  <h2>It asks for very little</h2>
+  <div class="facts">
+    <div><h3>The app is offline</h3><p>No account, no analytics, no server. A separate helper downloads the icon of each site you add, from that site only.</p></div>
+    <div><h3>One permission</h3><p>macOS asks you to let Freno control each browser you turn on. Freno uses that to read the front tab's address and to close it when you ask.</p></div>
+    <div><h3>Your history stays yours</h3><p>Freno never saves addresses. It keeps site names, minutes and the reasons you wrote today, only on your Mac.</p></div>
+    <div><h3>You can always quit</h3><p>"Quit Freno" is on every pause, with no questions. It is a brake, not a lock.</p></div>
+  </div>
+</div></section>
+
+<section class="get" id="get"><div class="wrap grid">
+  <div>
+    <h2>Get Freno</h2>
+    <p>For now you build it on your own Mac, which takes four lines in Terminal. A ready-made download will come once Apple has checked and notarized it.</p>
+    <a class="button" href="https://github.com/ericstack1/freno">Open on GitHub</a>
+  </div>
+  <pre tabindex="0"><code>git clone https://github.com/ericstack1/freno.git
+cd freno
+./scripts/build-app.sh --install
+open ~/Applications/Freno.app</code></pre>
+</div></section>
+
+<section><div class="wrap">
+  <h2 style="margin-bottom:36px">Questions</h2>
+  <details><summary>What do I need?</summary><p>macOS 26 or later, and Apple's Command Line Tools. If you don't have them, run <code>xcode-select --install</code> first. Freno has been tested on Apple silicon.</p></details>
+  <details><summary>Which browsers and apps does it work with?</summary><p>Safari, Chrome and Aside for websites. You can also limit any Mac app, which needs no permission.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. There is no paid plan. The code is under the MIT license, so you can read it, change it and share it.</p></details>
+  <details><summary>What does the name mean?</summary><p>Freno is Spanish for brake. The app speaks both English and Spanish.</p></details>
+</div></section>
+
+<footer class="wrap">
+  <img src="/freno/bird.png" width="520" height="420" alt="" loading="lazy">
+  <p>Made by <a href="https://ericyanez.com">Eric Yáñez</a>. Not affiliated with X or any other site.</p>
+</footer>
+<script>
+// plays only while it is on screen, and never by itself if you prefer less motion
+const demo = document.getElementById('demo')
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let paused = false, ours = false
+  demo.addEventListener('pause', () => { if (!ours) paused = true; ours = false })
+  demo.addEventListener('play', () => { paused = false })
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!paused) demo.play().catch(() => {}) } else if (!demo.paused) { ours = true; demo.pause() }
+  }, { threshold: .35 }).observe(demo)
+}
+</script>
+</body>
+</html>
