@@ -10,145 +10,225 @@
 <meta property="og:image" content="https://ericyanez.com/freno/og.jpg">
 <meta property="og:url" content="https://ericyanez.com/freno">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcfc">
 <link rel="canonical" href="https://ericyanez.com/freno">
 <link rel="icon" href="/freno/icon.png">
-<link rel="preload" href="/freno/GeistSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Geist Serif"; src: url(/freno/GeistSerif-Regular.woff2) format("woff2"); font-display: swap }
-@font-face { font-family: Geist; src: url(/freno/Geist-Regular.ttf) format("truetype"); font-display: swap }
-:root { --ink: #17301f; --soft: #456150; --leaf: #155737; --cream: #fdf5e4 }
-* { box-sizing: border-box; margin: 0 }
-html { scroll-behavior: smooth }
-body { background: var(--cream); color: var(--ink); font: 18px/1.55 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden }
-h1, h2, h3, .button, .mark { font-family: "Geist Serif", Georgia, serif; font-weight: 400; letter-spacing: -.015em; text-wrap: balance }
-h1 { font-size: clamp(44px, 7.4vw, 88px); line-height: 1.02 }
-h2 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08 }
-h3 { font-size: 26px; line-height: 1.2 }
-p { color: var(--soft); text-wrap: pretty }
-a { color: inherit; text-underline-offset: 3px }
-a:focus-visible, summary:focus-visible { outline: 3px solid #f0812f; outline-offset: 4px; border-radius: 8px }
-.wrap { width: min(1120px, 100% - 44px); margin-inline: auto }
-header.wrap { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 }
-.mark { display: flex; align-items: center; gap: 10px; font-size: 24px; text-decoration: none }
-.hero { text-align: center; padding: 56px 0 84px; background: linear-gradient(var(--cream), #d9e9cc 62%, #b4d9c3) }
-.hero p { font-size: 21px; max-width: 600px; margin: 22px auto 30px }
-.button { display: inline-block; font-size: 20px; padding: 13px 28px; border-radius: 99px; background: linear-gradient(#2c2c2c, #101010); color: #fff; text-decoration: none; transition: transform .15s ease-out }
-.button:hover { transform: translateY(-2px) }
-.button.quiet { background: #ffffffa8; color: var(--ink) }
-.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap }
-.note { font-size: 15px !important; margin: 16px auto 44px !important }
-video { display: block; width: 100%; height: auto; aspect-ratio: 8/5; border-radius: 18px; box-shadow: 0 30px 70px #17301f40; background: #b4d9c3 }
-section { padding: 104px 0 }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 52px }
-.steps img { height: 84px; width: 84px; margin: 0 0 14px -8px }
-.steps p { margin-top: 8px; font-size: 17px }
-.green { background: linear-gradient(160deg, #2a7f52, #0f3f28); color: #fff }
-.green p { color: #d6e9dc }
-.pair { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center }
-.pair p { margin-top: 18px; max-width: 540px }
-.pair img { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 24px 60px #0006; display: block }
-.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 64px; margin-top: 48px }
-.facts p { margin-top: 8px }
-.get { background: #e3efd8 }
-.get .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center }
-.get p { margin: 16px 0 26px }
-pre { background: #14281b; color: #e4f2e6; padding: 26px; border-radius: 18px; overflow-x: auto; font: 14.5px/1.8 ui-monospace, Menlo, monospace }
-details { border-top: 1px solid #17301f24; padding: 20px 0 }
-details:last-of-type { border-bottom: 1px solid #17301f24 }
-summary { font: 22px "Geist Serif", Georgia, serif; cursor: pointer }
-details p { margin-top: 10px; max-width: 720px }
-footer { text-align: center; padding: 72px 0 48px; font-size: 15px }
-footer img { height: 120px; width: auto }
-@media (max-width: 860px) {
-  .steps { grid-template-columns: 1fr 1fr }
-  .pair, .get .grid, .facts { grid-template-columns: minmax(0, 1fr); gap: 40px }
-  .pair img { max-width: 320px; margin: auto }
-  section { padding: 76px 0 }
-  .hero { padding: 32px 0 64px }
+:root {
+  --page: #fcfcfc; --ink: #1f1f1f; --text: #434343; --soft: #6e6e6e; --line: #e2e2e2;
+  --ring: 0 0 0 1px #0000000f, 0 1px 2px -1px #0000000f, 0 2px 4px #0000000a;
+  --sans: Inter, -apple-system, "SF Pro Text", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
-@media (max-width: 520px) { .steps { grid-template-columns: 1fr } body { font-size: 17px } .hero p { font-size: 19px } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .button { transition: none } }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 88px }
+body { background: var(--page); color: var(--text); font: 400 18px/29.25px var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+a { color: inherit; text-decoration: underline; text-decoration-color: #0003; text-underline-offset: 4px }
+:focus-visible { outline: 2px solid #00a6f4; outline-offset: 3px }
+img, video { display: block }
+em { font: 400 19px/1 "Geist Serif", Georgia, serif }
+
+/* the bar */
+.links { position: absolute; top: 16px; left: 80px; display: flex; gap: 4px }
+.links a { height: 32px; padding: 0 12px; font: 500 14px/32px var(--sans); color: var(--soft); text-decoration: none; border-radius: 99px }
+.links a:hover { color: var(--ink) }
+.home, .actions { position: fixed; z-index: 5; top: 16px }
+.home { left: 24px } .home img { width: 32px; height: 32px }
+.actions { right: 24px; display: flex; gap: 8px }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 99px; background: #fff; color: var(--ink); box-shadow: var(--ring); font: 500 14px/20px var(--sans); text-decoration: none; white-space: nowrap }
+.pill svg { width: 16px; height: 16px; fill: currentColor; flex: none }
+a.pill:hover { background: #f7f7f7 }
+.blue { color: #fff; background: linear-gradient(#00bcff, #00a6f4); box-shadow: inset 0 0 1px 1px #ffffff0f, 0 1.5px 2px #0000001a, 0 0 0 1px #00a6f4 }
+a.blue:hover { background: linear-gradient(#0bb4f0, #009ce6) }
+.big { width: 256px; height: 48px; font-size: 16px; line-height: 24px; gap: 9px }
+.big svg { width: 20px; height: 20px }
+
+main, footer { width: 720px; max-width: calc(100% - 40px); margin: 0 auto }
+
+/* the opening */
+.hero { position: relative; padding-top: 168px; height: 630px }
+h1 { font-size: 60px; font-weight: 500; line-height: 60px; letter-spacing: -1.5px; color: var(--text) }
+h1 b { display: block; font-weight: 500; color: var(--ink) }
+h1 > span { display: block; white-space: nowrap }
+.stack { display: inline-flex; vertical-align: middle; margin: -20px 4px -20px 2px }
+.stack i { width: 46px; height: 55px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px #e8e8e8, 0 0 0 4px var(--page); display: grid; place-content: center; justify-items: start; gap: 4px }
+.stack i + i { margin-left: -20px }
+.stack i:nth-child(1) { transform: rotate(-7deg) } .stack i:nth-child(2) { transform: translateY(-3px); z-index: 1 } .stack i:nth-child(3) { transform: rotate(7deg); z-index: 2 }
+.stack img { width: 44px; height: 44px } .stack i:not(:last-child) img { margin-left: -14px }
+.stack u { height: 4px; width: 26px; border-radius: 9px; background: #d5d5d5 } .stack u:first-child { width: 14px; background: #bbb } .stack u:last-child { height: 14px; border-radius: 3px; background: #e6e6e6 }
+.by { display: inline-flex; align-items: center; gap: 6px; height: 34px; margin: 36px 4px 36px; padding: 0 12px 0 8px; border-radius: 99px; background: #fff; box-shadow: var(--ring), 0 0 0 4px var(--page), 0 0 0 5px #0000000f; font: 500 16px/26px var(--sans); color: var(--soft); text-decoration: none; vertical-align: top }
+.by img { width: 26px; height: auto }
+.tag { position: absolute; height: 24px; padding: 0 10px; border-radius: 99px; background: #fff; box-shadow: var(--ring), 0 0 0 4px var(--page), 0 0 0 5px #0000000f; font: 400 12px/24px var(--mono); color: var(--soft); white-space: nowrap }
+.tag::before, .tag::after { content: ""; position: absolute }
+.tag::after { width: 9px; height: 9px; border: 2px solid var(--line); border-radius: 50% }
+.word { left: 8px; top: 110px }
+.word::before { left: 67px; top: 29px; height: 20px; border-left: 1px dashed #d0d0d0 } .word::after { left: 63px; top: 48px }
+.needs { left: 309px; top: 466px }
+.needs::before { right: calc(100% + 4px); top: 12px; width: 20px; border-top: 1px dashed #d0d0d0 } .needs::after { right: calc(100% + 24px); top: 8px }
+
+h2 { font-size: 24px; font-weight: 500; line-height: 32px; letter-spacing: -.3px; color: var(--ink) }
+h2 + p, p + p { margin-top: 20px }
+section { padding-top: 128px }
+#how { padding-top: 0 }
+strong { font-weight: 500; color: var(--ink) }
+
+/* the big screenshots */
+.show { width: min(880px, 100vw); margin: 32px 0 0 50%; transform: translateX(-50%); mask: linear-gradient(90deg, #0000, #000 64px calc(100% - 64px), #0000) }
+.track { position: relative; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 80px 8px }
+.track::-webkit-scrollbar { display: none }
+.card { background: #fff; border-radius: 16px; box-shadow: var(--ring); padding: 4px }
+.slide { flex: none; width: 720px; height: 400px; scroll-snap-align: center; display: flex; flex-direction: column; gap: 4px }
+.bar { flex: none; height: 48px; border-radius: 12px; background: var(--page); box-shadow: var(--ring); display: flex; align-items: center; justify-content: center; gap: 24px; font: 400 13px/21px var(--mono); color: var(--soft); white-space: nowrap }
+.bar b { font-weight: 400; color: var(--ink); margin-left: 6px } .bar span + span { position: relative } .bar span + span::before { content: ""; position: absolute; left: -12px; top: 3px; height: 15px; border-left: 1px solid var(--line) }
+.slide > img, .film { flex: 1; min-height: 0; width: 100%; border-radius: 12px; object-fit: cover; overflow: hidden }
+.film { background: linear-gradient(#fcf2db, #dbedcc 50%, #b3d9c2) } .film video { height: 100%; width: auto; aspect-ratio: 8/5; margin: auto }
+.arrows { display: flex; justify-content: center; gap: 12px; margin: 24px 0 32px }
+.arrows button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: #fff; box-shadow: var(--ring); display: grid; place-items: center; cursor: pointer }
+.arrows svg { width: 18px; height: 18px; fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.arrows button:hover svg { stroke: var(--ink) } .arrows button:disabled { opacity: .4; cursor: default }
+
+.bar button { border: 0; background: none; font: inherit; color: var(--soft); cursor: pointer; padding: 6px 0; margin: -6px 0 } .bar button:hover { color: var(--ink) }
+
+/* the menu, in cards */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 32px }
+.shot { height: 524px; padding: 0 0 20px; border: 4px solid #fff; background: var(--page); position: relative; display: grid; justify-items: center; align-content: end }
+.shot img { width: 270px; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px #0000000f, 0 12px 28px -10px #00000040 }
+.shot .pill { position: absolute; top: 11px; right: 11px; height: 28px; padding: 0 10px; color: var(--soft); font-weight: 400 }
+h3 { margin-top: 13px; font-size: 16px; font-weight: 500; line-height: 26px; color: var(--ink) } h3 + p { font-size: 16px; line-height: 24px; color: var(--soft) }
+
+/* the numbers */
+.facts { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px dashed var(--line) }
+.facts div { height: 120px; display: grid; place-content: center; text-align: center; border-bottom: 1px dashed var(--line); font-size: 14px; line-height: 20px; color: var(--soft) }
+.facts div:not(:nth-child(3n)) { border-right: 1px dashed var(--line) }
+.facts b { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -.3px; color: var(--ink) }
+
+.code { margin: 32px 0 24px } .code pre { padding: 18px 20px; overflow-x: auto; font: 400 13px/26px var(--mono); color: var(--ink) }
+.code .bar { justify-content: space-between; padding: 0 16px } 
+details { border-bottom: 1px dashed var(--line) } details:first-of-type { margin-top: 20px; border-top: 1px dashed var(--line) }
+summary { cursor: pointer; padding: 15px 0; font-weight: 500; font-size: 16px; color: var(--ink); list-style: none; display: flex; justify-content: space-between } summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 400 18px/29px var(--mono); color: var(--soft) } details[open] summary::after { content: "–" }
+details p { font-size: 16px; line-height: 26px; padding-bottom: 18px }
+code { font: 400 .87em var(--mono) }
+footer { padding: 96px 0 48px; font-size: 14px; line-height: 20px; color: var(--soft) }
+
+@media (max-width: 880px) {
+  .show { width: 100vw; mask: none } .track { padding-inline: 20px; gap: 12px } .slide { width: calc(100vw - 40px) }
+}
+@media (max-width: 720px) {
+  .home, .actions { position: absolute } .home { left: 20px } .actions { right: 20px }
+  .links, .actions .pill:first-child { display: none }
+  .hero { padding-top: 144px; height: auto }
+  h1 { font-size: clamp(37px, 12.3vw, 48px); line-height: 48px; letter-spacing: -1.2px } h1 > span { white-space: normal }
+  h1 > span { display: inline } h1 > span + span .stack { display: none } .stack i { width: 37px; height: 44px } .stack img { width: 36px; height: 36px } .stack i + i { margin-left: -16px }
+  .word { top: 86px }
+  .big { width: 100% }
+  .needs { position: static; display: table; margin: 24px auto 0 } .needs::before, .needs::after { display: none }
+  section, .hero + #how { padding-top: 96px }
+  .slide { height: 330px } .slide > img { object-position: 82% 50% } .film video { width: 100%; object-fit: contain }
+  .bar { gap: 20px; font-size: 12px } .bar span + span::before { left: -10px }
+  .grid { grid-template-columns: 1fr }
+  .facts { grid-template-columns: 1fr 1fr } .facts div:nth-child(n) { border-right: 0 } .facts div:nth-child(odd) { border-right: 1px dashed var(--line) }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 </style>
 </head>
 <body>
-<div class="hero">
-  <header class="wrap" style="margin-top:-56px">
-    <a class="mark" href="/freno"><img src="/freno/icon.png" width="36" height="36" alt="">Freno</a>
-    <a href="https://github.com/ericstack1/freno">GitHub</a>
-  </header>
-  <main class="wrap" style="padding-top:48px">
-    <h1>A garden between you and the scroll</h1>
-    <p>Freno is a small Mac app that makes you stop and choose before the sites that eat your day.</p>
-    <div class="buttons"><a class="button" href="#get">Get Freno</a><a class="button quiet" href="https://github.com/ericstack1/freno">See the code</a></div>
-    <p class="note">Free and open source. No account.</p>
-    <video id="demo" src="/freno/demo.mp4" poster="/freno/poster.jpg" width="1920" height="1200" muted loop playsinline controls preload="metadata" aria-label="Demo: a bird covers x.com, two flowers are pulled out, five minutes start, and the tab closes early"></video>
-  </main>
-</div>
-
-<section><div class="wrap">
-  <h2>Every visit costs something you can see</h2>
-  <div class="steps">
-    <div><img src="/freno/flower-abanico.png" alt="" loading="lazy"><h3>A bird stops you</h3><p>Open a site you limited and it covers the page with the price: "5 min on X costs 2 flowers".</p></div>
-    <div><img src="/freno/flower-tulipan.png" alt="" loading="lazy"><h3>You pull the flowers</h3><p>By hand, one by one. You have ten a day for each site. Close the tab and you keep them.</p></div>
-    <div><img src="/freno/flower-cinco.png" alt="" loading="lazy"><h3>Five petals, five minutes</h3><p>They sit in your menu bar. One falls every minute.</p></div>
-    <div><img src="/freno/flower-sol.png" alt="" loading="lazy"><h3>Leave early</h3><p>Click "I'm done". The tab closes, and what you didn't use grows back.</p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
+<header>
+  <a class="home" href="/freno" aria-label="Freno"><img src="/freno/icon.png" alt="" width="128" height="128"></a>
+  <nav class="links"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></nav>
+  <div class="actions"><a class="pill" href="https://github.com/ericstack1/freno"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a><a class="pill blue" href="#get">Get Freno</a></div>
+</header>
+<main>
+  <div class="hero">
+    <span class="tag word">Spanish for “brake”</span>
+    <h1><b>Freno</b> <span>A <span class="stack" aria-hidden="true"><i><img src="/freno/flower-sol.png" alt=""></i><i><img src="/freno/flower-tulipan.png" alt=""></i><i><img src="/freno/flower-cinco.png" alt=""></i></span> garden between</span> <span>you and the <span class="stack" aria-hidden="true"><i><u></u><u></u><u></u></i><i><u></u><u></u><u></u></i><i><u></u><u></u><u></u></i></span> scroll</span></h1>
+    <a class="by" href="https://ericyanez.com"><img src="/freno/bird.png" alt="" width="88" height="71">by Eric Yáñez</a><br>
+    <a class="pill blue big" href="https://github.com/ericstack1/freno"><svg aria-hidden="true"><use href="#github"/></svg>See it on GitHub</a>
+    <span class="tag needs">free for macOS 26</span>
   </div>
-</div></section>
 
-<section class="green"><div class="wrap pair">
-  <div>
-    <h2>Flowers you keep buy hats</h2>
-    <p>Whatever is left at the end of the day goes to the hat shop: a barista cap, a witch hat, a crown, a parrot crest.</p>
-    <p>You never earn flowers for opening or closing a site, so there is no reason to go in and collect.</p>
-    <p>Used them all? Borrow from tomorrow. Tomorrow's garden opens with fewer.</p>
-  </div>
-  <img src="/freno/store.jpg" width="858" height="1400" alt="The hat shop: the bird tries on a witch hat" loading="lazy">
-</div></section>
+  <section id="how">
+    <h2>Do you open X without thinking?</h2>
+    <p>Most visits aren’t a decision. Your hand gets there first.</p>
+    <p>Freno puts a garden in the way. To go in, you pull out the flowers <em>yourself</em>.</p>
+    <div class="show"><div class="track" id="track" tabindex="0" role="group" aria-label="Screenshots of Freno">
+      <div class="card slide"><div class="bar"><span>demo<b>the whole visit</b></span><span><button id="play" hidden>Pause</button><b>20s</b></span></div><div class="film"><video id="demo" src="/freno/demo.mp4" poster="/freno/poster.jpg" width="1920" height="1200" muted loop playsinline controls preload="metadata" aria-label="A bird covers x.com, two flowers are pulled out, five minutes start, and the tab closes early"></video></div></div>
+      <div class="card slide"><div class="bar"><span>price<b>2 flowers</b></span><span>time<b>5 min</b></span></div><img src="/freno/pause.jpg" width="1424" height="680" alt="The pause over X: a bird, ten stems, and a button to close the tab and keep the flowers"></div>
+      <div class="card slide"><div class="bar"><span>pulled<b>1</b></span><span>to go<b>1</b></span></div><img src="/freno/pull.jpg" width="1424" height="680" alt="One flower has been pulled out, one to go"></div>
+      <div class="card slide"><div class="bar"><span>flowers left<b>few</b></span><span>light<b>dusk</b></span></div><img src="/freno/dusk.jpg" width="1424" height="680" alt="With few flowers left, the garden turns to dusk"></div>
+    </div></div>
+    <div class="arrows"><button id="back" aria-label="Previous"><svg viewBox="0 0 18 18"><path d="M11 4.5 6.5 9l4.5 4.5"/></svg></button><button id="next" aria-label="Next"><svg viewBox="0 0 18 18"><path d="M7 4.5 11.5 9 7 13.5"/></svg></button></div>
+    <p>Each site gets ten flowers a day. Close the tab instead, and you keep them.</p>
+    <p>It is a brake, not a lock. <strong>Quit Freno</strong> is on every pause, and never asks why.</p>
+  </section>
 
-<section><div class="wrap">
-  <h2>It asks for very little</h2>
-  <div class="facts">
-    <div><h3>The app is offline</h3><p>No account, no analytics, no server. A separate helper downloads the icon of each site you add, from that site only.</p></div>
-    <div><h3>One permission</h3><p>macOS asks you to let Freno control each browser you turn on. Freno uses that to read the front tab's address and to close it when you ask.</p></div>
-    <div><h3>Your history stays yours</h3><p>Freno never saves addresses. It keeps site names, minutes and the reasons you wrote today, only on your Mac.</p></div>
-    <div><h3>You can always quit</h3><p>"Quit Freno" is on every pause, with no questions. It is a brake, not a lock.</p></div>
-  </div>
-</div></section>
+  <section>
+    <h2>The rest lives in your menu bar</h2>
+    <p>One small flower next to the clock. Click it to see your day.</p>
+    <div class="grid">
+      <div><div class="card shot"><span class="pill">During a visit</span><img src="/freno/visit.jpg" width="540" height="881" alt="Five minutes left on X, with an I'm done button"></div><h3>Leave early, get it back</h3><p>What you don’t use grows again</p></div>
+      <div><div class="card shot"><span class="pill">Any time</span><img src="/freno/week.jpg" width="540" height="881" alt="Eighteen minutes left today and the last seven days as flowers"></div><h3>Your week, in flowers</h3><p>The more open, the more you kept</p></div>
+      <div><div class="card shot"><span class="pill">Hat shop</span><img src="/freno/hats.jpg" width="540" height="881" alt="The bird tries on a witch hat that costs thirty flowers"></div><h3>Hats for the bird</h3><p>Paid with flowers you saved</p></div>
+      <div><div class="card shot"><span class="pill">Settings</span><img src="/freno/settings.jpg" width="540" height="881" alt="Settings: sites, browsers and two switches"></div><h3>Any site, any app</h3><p>Safari, Chrome and Aside</p></div>
+    </div>
+  </section>
 
-<section class="get" id="get"><div class="wrap grid">
-  <div>
+  <section id="privacy">
+    <h2>It asks for very little</h2>
+    <p>The app has no internet access. A separate helper downloads the icon of each site you add, from that site only. What you do stays on your Mac.</p>
+    <div class="facts">
+      <div><b>0</b>accounts</div><div><b>0</b>trackers</div><div><b>0</b>page addresses saved</div>
+      <div><b>1</b>permission per browser</div><div><b>10</b>flowers a day per site</div><div><b>$0</b>free, open source</div>
+    </div>
+  </section>
+
+  <section id="get">
     <h2>Get Freno</h2>
-    <p>For now you build it on your own Mac, which takes four lines in Terminal. A ready-made download will come once Apple has checked and notarized it.</p>
-    <a class="button" href="https://github.com/ericstack1/freno">Open on GitHub</a>
-  </div>
-  <pre tabindex="0"><code>git clone https://github.com/ericstack1/freno.git
+    <p>For now you build it on your own Mac, with four lines in Terminal. There is no ready-made download yet.</p>
+    <div class="card code"><div class="bar"><span>Terminal</span><button id="copy">Copy</button></div><pre tabindex="0"><code id="lines">git clone https://github.com/ericstack1/freno.git
 cd freno
 ./scripts/build-app.sh --install
-open ~/Applications/Freno.app</code></pre>
-</div></section>
+open ~/Applications/Freno.app</code></pre></div>
+    <a class="pill blue big" href="https://github.com/ericstack1/freno"><svg aria-hidden="true"><use href="#github"/></svg>See it on GitHub</a>
+  </section>
 
-<section><div class="wrap">
-  <h2 style="margin-bottom:36px">Questions</h2>
-  <details><summary>What do I need?</summary><p>macOS 26 or later, and Apple's Command Line Tools. If you don't have them, run <code>xcode-select --install</code> first. Freno has been tested on Apple silicon.</p></details>
-  <details><summary>Which browsers and apps does it work with?</summary><p>Safari, Chrome and Aside for websites. You can also limit any Mac app, which needs no permission.</p></details>
-  <details><summary>Is it really free?</summary><p>Yes. There is no paid plan. The code is under the MIT license, so you can read it, change it and share it.</p></details>
-  <details><summary>What does the name mean?</summary><p>Freno is Spanish for brake. The app speaks both English and Spanish.</p></details>
-</div></section>
-
-<footer class="wrap">
-  <img src="/freno/bird.png" width="520" height="420" alt="" loading="lazy">
-  <p>Made by <a href="https://ericyanez.com">Eric Yáñez</a>. Not affiliated with X or any other site.</p>
-</footer>
+  <section id="questions">
+    <h2>Questions</h2>
+    <details><summary>What do I need?</summary><p>macOS 26 or later, and Apple’s Command Line Tools. If you don’t have them, run <code>xcode-select --install</code> first. Freno has been tested on Apple silicon.</p></details>
+    <details><summary>What is the permission for?</summary><p>macOS asks you to let Freno control each browser you turn on. Freno uses that to read the address of the front tab, and to close it when you ask. Limiting an app needs no permission.</p></details>
+    <details><summary>What does it save?</summary><p>Site names, minutes, visits, the reasons you wrote today, and how many flowers were left in the last days. Only on your Mac.</p></details>
+    <details><summary>What if I run out of flowers?</summary><p>You can borrow from tomorrow. Tomorrow’s garden opens with fewer.</p></details>
+  </section>
+</main>
+<footer>Made by <a href="https://ericyanez.com">Eric Yáñez</a>. Free and open source, under the MIT license. Not affiliated with X or any other site.</footer>
 <script>
+const $ = id => document.getElementById(id), track = $('track'), slides = [...track.children], demo = $('demo')
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+const step = () => slides[1].offsetLeft - slides[0].offsetLeft
+const now = () => Math.round(track.scrollLeft / step())
+const show = () => { $('back').disabled = now() <= 0; $('next').disabled = now() >= slides.length - 1 }
+const go = by => track.scrollTo({ left: (now() + by) * step(), behavior: calm ? 'auto' : 'smooth' })
+$('back').onclick = () => go(-1)
+$('next').onclick = () => go(1)
+track.addEventListener('scroll', show, { passive: true })
+show()
 // plays only while it is on screen, and never by itself if you prefer less motion
-const demo = document.getElementById('demo')
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let paused = false, ours = false
-  demo.addEventListener('pause', () => { if (!ours) paused = true; ours = false })
-  demo.addEventListener('play', () => { paused = false })
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { if (!paused) demo.play().catch(() => {}) } else if (!demo.paused) { ours = true; demo.pause() }
-  }, { threshold: .35 }).observe(demo)
+let wanted = !calm, seen = false
+const play = $('play'), roll = () => {
+  play.textContent = wanted ? 'Pause' : 'Play'
+  if (wanted && seen) demo.play().catch(() => { wanted = false; roll() }); else demo.pause()
+}
+demo.controls = false
+play.hidden = false
+play.onclick = () => { wanted = !wanted; seen = true; roll() }
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; roll() }, { threshold: .5 }).observe(demo)
+roll()
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('lines').textContent); $('copy').textContent = 'Copied' }
+  catch { getSelection().selectAllChildren($('lines')); $('copy').textContent = 'Press ⌘C' }
+  setTimeout(() => { $('copy').textContent = 'Copy' }, 1800)
 }
 </script>
 </body>

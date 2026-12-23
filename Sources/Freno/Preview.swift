@@ -114,18 +114,29 @@ import SwiftUI
         shop.page = .store
         shop.pick(.bruja)
         draw(MenuView(model: shop), MenuView.size, folder, "store")
-        let dusk = sample(850, folder, "dusk")
-        dusk.setEnglish(true)
-        _ = dusk.tick(target: .site(host: "x.com"), dt: 1, idle: 0)
-        dusk.present("site:x.com", browser: Browser.all[0])
-        draw(ShieldView(model: dusk), CGSize(width: 1100, height: 620), folder, "dusk")
+        // the pause as wide as the cards of the page
+        for (name, used, picks) in [("pause", 130.0, 0), ("pull", 130, 1), ("dusk", 850, 0)] {
+            let one = sample(used, folder, "web-\(name)")
+            one.setEnglish(true)
+            _ = one.tick(target: .site(host: "x.com"), dt: 1, idle: 0)
+            one.present("site:x.com", browser: Browser.all[0])
+            for place in one.engine.bed(one.shieldRule!, Date()).prefix(picks) { one.pluck(place) }
+            draw(ShieldView(model: one), CGSize(width: 1100, height: 525), folder, "web-\(name)")
+        }
+        let day = sample(130, folder, "web-day")
+        day.setEnglish(true)
+        draw(MenuView(model: day), MenuView.size, folder, "web-week")
+        goIn(day, day.engine.bed(day.engine.rule("site:x.com")!, Date()).suffix(2))
+        draw(MenuView(model: day), MenuView.size, folder, "web-visit")
+        day.page = .settings
+        draw(MenuView(model: day), MenuView.size, folder, "web-settings")
         if let bird = Garden.bird(Dress(plumage: .naranja, hat: nil, pokes: 0, joy: false), "dia") {
             try? NSBitmapImageRep(cgImage: bird).representation(using: .png, properties: [:])?.write(to: folder.appendingPathComponent("bird.png"))
         }
     }
 
     /// Pulls these flowers out, and is in.
-    private static func goIn(_ model: AppModel, _ places: [Int]) {
+    private static func goIn(_ model: AppModel, _ places: some Sequence<Int>) {
         _ = model.tick(target: .site(host: "x.com"), dt: 1, idle: 0)
         model.present("site:x.com", browser: Browser.all[0])
         for place in places { model.pluck(place) }

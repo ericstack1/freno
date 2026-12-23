@@ -20,7 +20,7 @@ It is friction, not a lock. **Quit Freno** is on every pause and on the menu's m
 
 | The hat shop | Running low, the light changes |
 |---|---|
-| <img src="site/freno/store.jpg" width="260" alt="The bird trying on a witch hat"> | <img src="site/freno/dusk.jpg" width="520" alt="The pause at dusk, with fewer flowers"> |
+| <img src="site/freno/hats.jpg" width="260" alt="The bird trying on a witch hat"> | <img src="site/freno/dusk.jpg" width="520" alt="The pause at dusk, with fewer flowers"> |
 
 ## Install
 
