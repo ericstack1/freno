@@ -1,7 +1,7 @@
 <p align="center"><img src="site/freno/icon.png" width="96" alt=""></p>
 <h1 align="center">Freno</h1>
 <p align="center">A garden between you and the scroll. A free Mac menu bar app that makes you stop and choose before the sites and apps that eat your day.</p>
-<p align="center"><a href="https://ericyanez.com/freno">See it in action</a></p>
+<p align="center"><a href="https://ericyanez.vercel.app/freno">See it in action</a></p>
 
 ![A bird comes down over x.com, two flowers are pulled out by hand, and the page opens](docs/demo.gif)
 
